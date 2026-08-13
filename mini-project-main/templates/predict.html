@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Predict Property Price | AI Valuation</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-[#f5efe8] text-[#3b2a1f] font-sans">
+
+<!-- Navbar -->
+<nav class="bg-[#f5efe8] px-10 py-5 flex justify-between items-center shadow-sm">
+  <h1 class="text-2xl font-semibold">AI Valuation</h1>
+
+</nav>
+
+<!-- Prediction Section -->
+<section class="px-10 py-16 max-w-6xl mx-auto">
+
+  <h2 class="text-4xl font-bold mb-10 text-center">
+    Predict Property Price
+  </h2>
+
+  <div class="bg-white p-10 rounded-2xl shadow-lg">
+
+    <!-- Input Grid -->
+    <div class="grid md:grid-cols-2 gap-6">
+
+      <!-- Neighborhood -->
+      <div>
+        <label class="label">Neighborhood</label>
+        <select id="Neighborhood" class="input">
+          <option value="">Select Neighborhood</option>
+          <option value="NridgHt">Northridge Heights (Premium Residential Area)</option>
+          <option value="CollgCr">College Creek (Near University Area)</option>
+          <option value="NAmes">North Ames (Established Family Community)</option>
+          <option value="OldTown">Old Town (Historic Central District)</option>
+          <option value="Edwards">Edwards (Mid-Range Residential Area)</option>
+        </select>
+      </div>
+
+      <!-- Living Area -->
+      <div>
+        <label class="label">Living Area (Square Feet)</label>
+        <input id="Gr Liv Area" type="number"
+               placeholder="Example: 3200 sq ft"
+               class="input">
+      </div>
+
+      <!-- Lot Area -->
+      <div>
+        <label class="label">Lot Area (Square Feet)</label>
+        <input id="Lot Area" type="number"
+               placeholder="Example: 15000 sq ft"
+               class="input">
+      </div>
+
+      <!-- Bedrooms -->
+      <div>
+        <label class="label">Number of Bedrooms</label>
+        <input id="Bedroom AbvGr" type="number"
+               placeholder="Example: 5 bedrooms"
+               class="input">
+      </div>
+
+      <!-- Full Bathrooms -->
+      <div>
+        <label class="label">Number of Full Bathrooms</label>
+        <input id="Full Bath" type="number"
+               placeholder="Example: 4 bathrooms"
+               class="input">
+      </div>
+
+      <!-- Overall Quality -->
+      <div>
+        <label class="label">Overall Construction Quality (1–10)</label>
+        <input id="Overall Qual" type="number" min="1" max="10"
+               placeholder="Example: 9"
+               class="input">
+      </div>
+
+      <!-- Garage -->
+      <div>
+        <label class="label">Garage Capacity (Cars)</label>
+        <input id="Garage Cars" type="number"
+               placeholder="Example: 3 cars"
+               class="input">
+      </div>
+
+      <!-- Fireplaces -->
+      <div>
+        <label class="label">Number of Fireplaces</label>
+        <input id="Fireplaces" type="number"
+               placeholder="Example: 2 fireplaces"
+               class="input">
+      </div>
+
+      <!-- Basement Area -->
+      <div>
+        <label class="label">Total Basement Area (Square Feet)</label>
+        <input id="Total Bsmt SF" type="number"
+               placeholder="Example: 1500 sq ft"
+               class="input">
+      </div>
+
+      <!-- Year Built -->
+      <div>
+        <label class="label">Year Built</label>
+        <input id="Year Built" type="number"
+               placeholder="Example: 2018"
+               class="input">
+      </div>
+
+      <!-- Functional -->
+      <div>
+        <label class="label">Functional Condition</label>
+        <select id="Functional" class="input">
+          <option value="">Select Condition</option>
+          <option value="Typ">Typical (No Major Issues)</option>
+          <option value="Min1">Minor Issues Present</option>
+        </select>
+      </div>
+
+      <!-- Basement Quality -->
+      <div>
+        <label class="label">Basement Quality</label>
+        <select id="Bsmt Qual" class="input">
+          <option value="">Select Basement Quality</option>
+          <option value="Ex">Excellent</option>
+          <option value="Gd">Good</option>
+          <option value="TA">Average</option>
+          <option value="None">No Basement</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- Predict Button -->
+    <button onclick="predict()"
+            class="mt-8 bg-[#3b2a1f] text-white px-8 py-3 rounded-lg w-full hover:bg-[#2b1d14] transition">
+      Predict Price
+    </button>
+
+    <!-- Result -->
+    <div id="result" class="text-center mt-8 text-3xl font-bold"></div>
+
+  </div>
+
+</section>
+
+<!-- Styles -->
+<style>
+.input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e2d5c8;
+  border-radius: 8px;
+}
+.input:focus {
+  outline: none;
+  border-color: #7b4b2a;
+}
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+</style>
+
+<!-- Script -->
+<script>
+function predict() {
+
+  const resultDiv = document.getElementById("result");
+  resultDiv.innerHTML = "Calculating price...";
+
+  const data = {
+    "Neighborhood": document.getElementById("Neighborhood").value,
+    "Gr Liv Area": parseInt(document.getElementById("Gr Liv Area").value),
+    "Lot Area": parseInt(document.getElementById("Lot Area").value),
+    "Bedroom AbvGr": parseInt(document.getElementById("Bedroom AbvGr").value),
+    "Full Bath": parseInt(document.getElementById("Full Bath").value),
+    "Overall Qual": parseInt(document.getElementById("Overall Qual").value),
+    "Functional": document.getElementById("Functional").value,
+    "Bsmt Qual": document.getElementById("Bsmt Qual").value,
+    "Garage Cars": parseInt(document.getElementById("Garage Cars").value),
+    "Fireplaces": parseInt(document.getElementById("Fireplaces").value),
+    "Total Bsmt SF": parseInt(document.getElementById("Total Bsmt SF").value),
+    "Year Built": parseInt(document.getElementById("Year Built").value)
+  };
+
+  fetch("/predict", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(data)
+  })
+  .then(res => res.json())
+  .then(result => {
+    resultDiv.innerHTML = "₹ " + result.predicted_price;
+  })
+  .catch(() => {
+    resultDiv.innerHTML = "Error calculating prediction.";
+  });
+}
+</script>
+
+</body>
+</html>
